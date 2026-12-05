@@ -5,7 +5,7 @@
   if (heroImage && seasonButtons.length) {
     // Bildwechsel basierend auf Jahreszeit
     const imageMap = {
-      sommer: 'img/chaletrutsch.webp',
+      sommer: 'img/chaletrutschsommer.webp',
       herbst: 'img/chaletrutschherbst.webp',
       winter: 'img/chaletrutschwinter.webp'
     };
