@@ -1,4 +1,32 @@
 (() => {
+  const heroImage = document.querySelector('.hero-image');
+  const seasonButtons = document.querySelectorAll('.season-button');
+  
+  if (heroImage && seasonButtons.length) {
+    // Bildwechsel basierend auf Jahreszeit
+    const imageMap = {
+      sommer: 'img/chaletrutsch.webp',
+      herbst: 'img/chaletrutschherbst.webp',
+      winter: 'img/chaletrutschwinter.webp'
+    };
+    
+    seasonButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const season = button.getAttribute('data-season');
+        heroImage.src = imageMap[season];
+        
+        // Visuelles Feedback: Button als aktiv markieren
+        seasonButtons.forEach(btn => btn.setAttribute('aria-pressed', 'false'));
+        button.setAttribute('aria-pressed', 'true');
+      });
+    });
+    
+    // Initialisierung: Sommerbild ist standardmäßig aktiv
+    seasonButtons[0].setAttribute('aria-pressed', 'true');
+  }
+})();
+
+(() => {
   const gallery = document.querySelector('.gallery');
   if (gallery) {
     const images = Array.from(gallery.querySelectorAll('.gallery-image'));
